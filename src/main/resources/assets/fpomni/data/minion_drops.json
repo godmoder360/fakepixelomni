@@ -1,0 +1,15 @@
+{
+  "_note": "Average items per harvest, from general SkyBlock knowledge. Approximate. Override in config/fpomni/minion_drops.json.",
+  "ACACIA": {"LOG_2": 4}, "BIRCH": {"LOG-2": 4}, "DARK_OAK": {"LOG_2-1": 4}, "JUNGLE": {"LOG-3": 4}, "OAK": {"LOG": 4}, "SPRUCE": {"LOG-1": 4},
+  "BLAZE": {"BLAZE_ROD": 1}, "CACTUS": {"CACTUS": 3}, "CARROT": {"CARROT_ITEM": 3}, "CAVESPIDER": {"STRING": 1, "SPIDER_EYE": 0.5},
+  "CHICKEN": {"RAW_CHICKEN": 1, "FEATHER": 1}, "CLAY": {"CLAY_BALL": 4}, "COAL": {"COAL": 1}, "COBBLESTONE": {"COBBLESTONE": 1},
+  "COCOA": {"INK_SACK-3": 3}, "COW": {"RAW_BEEF": 1, "LEATHER": 1}, "CREEPER": {"SULPHUR": 1}, "DIAMOND": {"DIAMOND": 1},
+  "EMERALD": {"EMERALD": 1}, "ENDERMAN": {"ENDER_PEARL": 1}, "ENDER_STONE": {"ENDER_STONE": 1}, "FISHING": {"RAW_FISH": 0.5},
+  "GHAST": {"GHAST_TEAR": 1}, "GLOWSTONE": {"GLOWSTONE_DUST": 3}, "GOLD": {"GOLD_INGOT": 1}, "GRAVEL": {"GRAVEL": 1},
+  "ICE": {"ICE": 1}, "IRON": {"IRON_INGOT": 1}, "LAPIS": {"INK_SACK-4": 6.5}, "MAGMA_CUBE": {"MAGMA_CREAM": 1},
+  "MELON": {"MELON": 5}, "MITHRIL": {"MITHRIL_ORE": 2}, "MYCELIUM": {"MYCEL": 1}, "NETHER_WARTS": {"NETHER_STALK": 3},
+  "OBSIDIAN": {"OBSIDIAN": 1}, "PIG": {"PORK": 1}, "POTATO": {"POTATO_ITEM": 3}, "PUMPKIN": {"PUMPKIN": 1},
+  "QUARTZ": {"QUARTZ": 1}, "RABBIT": {"RABBIT": 1}, "REDSTONE": {"REDSTONE": 4.5}, "SAND": {"SAND": 1},
+  "SHEEP": {"MUTTON": 1, "WOOL": 1}, "SKELETON": {"BONE": 1}, "SLIME": {"SLIME_BALL": 1.8}, "SNOW": {"SNOW_BALL": 4},
+  "SPIDER": {"STRING": 1}, "SUGAR_CANE": {"SUGAR_CANE": 2}, "WHEAT": {"WHEAT": 1, "SEEDS": 1}, "ZOMBIE": {"ROTTEN_FLESH": 1}
+}

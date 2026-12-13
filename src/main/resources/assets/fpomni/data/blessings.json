@@ -1,0 +1,60 @@
+{
+ "_comment": "Per blessing level, before buffs, from the Hypixel SkyBlock Wiki (Dungeon Blessing). config/fpomni/blessings.json replaces this.",
+ "Power": {
+  "Strength": {
+   "flat": 4,
+   "percent": 2
+  },
+  "Crit Damage": {
+   "flat": 4,
+   "percent": 2
+  }
+ },
+ "Wisdom": {
+  "Intelligence": {
+   "flat": 4,
+   "percent": 2
+  },
+  "Speed": {
+   "flat": 4,
+   "percent": 2
+  }
+ },
+ "Life": {
+  "Health": {
+   "flat": 0,
+   "percent": 3
+  },
+  "Health Regen": {
+   "flat": 0,
+   "percent": 3
+  }
+ },
+ "Stone": {
+  "Defense": {
+   "flat": 4,
+   "percent": 2
+  },
+  "Damage": {
+   "flat": 6
+  }
+ },
+ "Time": {
+  "Health": {
+   "flat": 4,
+   "percent": 2
+  },
+  "Defense": {
+   "flat": 4,
+   "percent": 2
+  },
+  "Strength": {
+   "flat": 4,
+   "percent": 2
+  },
+  "Intelligence": {
+   "flat": 4,
+   "percent": 2
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{
+  "alert": { "category": "master", "sounds": ["alert"] },
+  "done":  { "category": "master", "sounds": ["done"] }
+}

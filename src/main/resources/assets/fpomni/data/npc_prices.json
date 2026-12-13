@@ -1,0 +1,10 @@
+{
+  "_note": "NPC sell prices from general SkyBlock knowledge; verify on Fakepixel. /fpomni price overrides.",
+  "COBBLESTONE": 1, "COAL": 2, "IRON_INGOT": 3, "GOLD_INGOT": 4, "DIAMOND": 8, "EMERALD": 6, "REDSTONE": 1, "INK_SACK-4": 1,
+  "QUARTZ": 4, "OBSIDIAN": 9, "GRAVEL": 3, "SAND": 2, "ICE": 0.5, "SNOW_BALL": 1, "CLAY_BALL": 3, "ENDER_STONE": 2,
+  "GLOWSTONE_DUST": 2, "WHEAT": 1, "SEEDS": 0.5, "CARROT_ITEM": 1, "POTATO_ITEM": 1, "PUMPKIN": 4, "MELON": 0.5,
+  "SUGAR_CANE": 2, "CACTUS": 1, "INK_SACK-3": 3, "NETHER_STALK": 3, "LOG": 2, "LOG-1": 2, "LOG-2": 2, "LOG-3": 2,
+  "LOG_2": 2, "LOG_2-1": 2, "ROTTEN_FLESH": 2, "BONE": 2, "STRING": 3, "SPIDER_EYE": 3, "SULPHUR": 4, "ENDER_PEARL": 7,
+  "GHAST_TEAR": 16, "SLIME_BALL": 5, "BLAZE_ROD": 9, "MAGMA_CREAM": 8, "RAW_BEEF": 4, "LEATHER": 3, "PORK": 5,
+  "RAW_CHICKEN": 4, "FEATHER": 3, "MUTTON": 5, "RABBIT": 4, "RAW_FISH": 6
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "fpomni",
+    "name": "FakepixelOmni",
+    "description": "Client-side quality of life suite for Fakepixel SkyBlock. Item data from NotEnoughUpdates-REPO (MIT).",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["godmoder360"],
+    "credits": "NotEnoughUpdates contributors (item data)",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
