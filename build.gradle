@@ -1,0 +1,151 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url 'https://jitpack.io' }
+        maven { url 'https://maven.minecraftforge.net/' }
+        maven { url 'https://repo.spongepowered.org/maven/' }
+    }
+    dependencies {
+        // Maintained fork of ForgeGradle 2.1 (the official 2.1 snapshot no longer works reliably).
+        classpath 'com.github.asbyth:ForgeGradle:FG_2.1-SNAPSHOT'
+        classpath 'org.spongepowered:mixingradle:0.6-SNAPSHOT'
+        classpath 'com.github.jengelman.gradle.plugins:shadow:6.1.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24'
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'org.jetbrains.kotlin.jvm'
+apply plugin: 'net.minecraftforge.gradle.forge'
+apply plugin: 'org.spongepowered.mixin'
+apply plugin: 'com.github.johnrengelman.shadow'
+
+group = 'com.godmoder360.fpomni'
+version = project.modVersion
+archivesBaseName = 'FakepixelOmni'
+
+sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile) { kotlinOptions.jvmTarget = '1.8' }
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.spongepowered.org/maven/' }
+}
+
+minecraft {
+    version = '1.8.9-11.15.1.2318-1.8.9'
+    mappings = 'stable_22'
+    runDir = 'run'
+}
+
+configurations {
+    shade
+    implementation.extendsFrom shade
+}
+
+dependencies {
+    shade 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+    shade('org.spongepowered:mixin:0.7.11-SNAPSHOT') { transitive = false }
+
+    // Mixin annotation processor and what it needs at compile time
+    annotationProcessor 'org.spongepowered:mixin:0.7.11-SNAPSHOT'
+    annotationProcessor 'com.google.guava:guava:21.0'
+    annotationProcessor 'com.google.code.gson:gson:2.8.9'
+    annotationProcessor 'org.ow2.asm:asm-debug-all:5.2'
+    // Gson is not shaded: Minecraft 1.8.9 already ships it (2.2.4).
+}
+
+mixin {
+    add sourceSets.main, 'mixins.fpomni.refmap.json'
+    defaultObfuscationEnv 'searge'
+}
+
+// ---- bundled SkyBlock data -------------------------------------------------
+def neuZip = file("$buildDir/neu/neu-${project.neuCommit}.zip")
+def neuOut = file("$buildDir/neu/resources")
+
+task downloadNeuData {
+    outputs.file neuZip
+    onlyIf { !neuZip.exists() }
+    doLast {
+        neuZip.parentFile.mkdirs()
+        def part = file("${neuZip}.part")
+        new URL("https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO/archive/${project.neuCommit}.zip")
+                .withInputStream { input -> part.withOutputStream { it << input } }
+        if (!part.renameTo(neuZip)) throw new GradleException("Could not move $part")
+    }
+}
+
+task unpackNeuData(type: Sync, dependsOn: downloadNeuData) {
+    from({ zipTree(neuZip) }) {
+        include '*/items/**', '*/constants/**', '*/LICENSE'
+        eachFile { it.relativePath = new RelativePath(true, (['assets', 'fpomni', 'neu'] + (it.relativePath.segments as List).drop(1)) as String[]) }
+        includeEmptyDirs = false
+    }
+    into neuOut
+    doLast {
+        // The mod reads items by name at runtime, so it needs the list of ids.
+        def ids = new File(neuOut, 'assets/fpomni/neu/items').list().findAll { it.endsWith('.json') }.collect { it[0..-6] }.sort()
+        new File(neuOut, 'assets/fpomni/neu/index.txt').setText(ids.join('\n'), 'UTF-8')
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') { expand(version: project.version, mcversion: '1.8.9') }
+}
+
+// ---- packaging --------------------------------------------------------------
+jar {
+    // ForgeGradle reobfuscates the file with this name; shadowJar is what writes it.
+    archiveFileName = "FakepixelOmni-${project.version}-1.8.9.jar"
+    manifest.attributes(
+            'TweakClass': 'org.spongepowered.asm.launch.MixinTweaker',
+            'TweakOrder': '0',
+            'MixinConfigs': 'mixins.fpomni.json',
+            'FMLCorePluginContainsFMLMod': 'true',
+            'ForceLoadAsMod': 'true',
+            'ModSide': 'CLIENT'
+    )
+    enabled = false
+}
+
+shadowJar {
+    dependsOn unpackNeuData, compileJava
+    archiveFileName = jar.archiveFileName
+    configurations = [project.configurations.shade]
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest.inheritFrom jar.manifest
+    from neuOut
+    from("$buildDir/tmp/compileJava/mixins.fpomni.refmap.json")
+
+    relocate 'kotlin', 'com.godmoder360.fpomni.deps.kotlin'
+    relocate 'org.jetbrains', 'com.godmoder360.fpomni.deps.jetbrains'
+    relocate 'org.intellij', 'com.godmoder360.fpomni.deps.intellij'
+    exclude 'META-INF/versions/**', 'META-INF/maven/**', 'module-info.class', 'dummyThing'
+}
+
+reobfJar.dependsOn shadowJar
+assemble.dependsOn shadowJar
+
+// Fails the build if the jar is missing something it needs to load.
+task verifyJar {
+    dependsOn 'reobfJar'
+    doLast {
+        def out = file("$buildDir/libs/${jar.archiveFileName.get()}")
+        def zip = new java.util.zip.ZipFile(out)
+        ['mcmod.info', 'mixins.fpomni.json', 'mixins.fpomni.refmap.json',
+         'com/godmoder360/fpomni/FakepixelOmni.class',
+         'assets/fpomni/neu/items/ENCHANTED_DIAMOND.json', 'assets/fpomni/neu/index.txt',
+         'assets/fpomni/neu/constants/hotmlayout.json', 'assets/fpomni/data/sea_creatures.json',
+         'com/godmoder360/fpomni/mixins/MixinGuiContainer.class'].each {
+            if (zip.getEntry(it) == null) throw new GradleException("Jar is missing $it")
+        }
+        zip.close()
+        println "Jar OK: ${out.name}, ${(out.length() / 1048576).round(1)} MB"
+        if (out.length() < 10 * 1048576) throw new GradleException('Jar is under 10 MB; data was not bundled')
+    }
+}
+build.finalizedBy verifyJar
