@@ -43,7 +43,8 @@ object LoadoutModule : Module("loadouts", "Loadout Reminder", Category.INVENTORY
     private fun seen() = ProfileStore.section("gear")
     private fun saved() = ProfileStore.section("loadouts")
 
-    private fun remember(key: String, value: String) {
+    fun remember(key: String, value: String) {
+        if (seen().get(key)?.asString == value) return
         seen().add(key, JsonPrimitive(value))
         ProfileStore.markDirty("gear")
         ProfileStore.flush()
@@ -72,7 +73,7 @@ object LoadoutModule : Module("loadouts", "Loadout Reminder", Category.INVENTORY
         }
     }
 
-    private fun gear(): Gear {
+    fun gear(): Gear {
         val data: JsonObject = seen()
         val armor = Minecraft.getMinecraft().thePlayer?.inventory?.armorInventory
             ?.mapNotNull { s -> s?.let { Text.strip(it.displayName) } }
@@ -86,6 +87,9 @@ object LoadoutModule : Module("loadouts", "Loadout Reminder", Category.INVENTORY
 
     private fun loadouts() = saved().entrySet().filter { it.value.isJsonObject }
         .map { Loadout.fromJson(it.key, it.value.asJsonObject) }
+
+    /** What is missing from the saved loadout [name]; empty if there is none. */
+    fun problems(name: String): List<String> = loadouts().firstOrNull { it.name == name }?.problems(gear()) ?: emptyList()
 
     private fun check() {
         val matching = loadouts().filter { it.appliesTo(SkyBlockState.location) }

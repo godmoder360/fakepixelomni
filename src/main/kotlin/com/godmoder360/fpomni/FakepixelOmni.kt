@@ -1,5 +1,7 @@
 package com.godmoder360.fpomni
 
+import com.godmoder360.fpomni.advisor.AdvisorModule
+import com.godmoder360.fpomni.advisor.GuideModule
 import com.godmoder360.fpomni.config.ConfigManager
 import com.godmoder360.fpomni.config.JsonStore
 import com.godmoder360.fpomni.core.Commands
@@ -113,6 +115,8 @@ class FakepixelOmni {
         ModuleManager.add(SeaCreatureModule)
         ModuleManager.add(CrimsonModule)
         ModuleManager.add(BreakerModule)
+        ModuleManager.add(AdvisorModule)
+        ModuleManager.add(GuideModule)
 
         ConfigManager.load()
         MinecraftForge.EVENT_BUS.register(ForgeBridge)
@@ -129,7 +133,7 @@ class FakepixelOmni {
     companion object {
         const val MOD_ID = "fpomni"
         const val NAME = "FakepixelOmni"
-        const val VERSION = "1.1.0"
+        const val VERSION = "1.3.0"
         val log: Logger = LogManager.getLogger(NAME)
     }
 }
