@@ -16,6 +16,7 @@ import com.godmoder360.fpomni.core.SkyBlockState
 import com.godmoder360.fpomni.data.GameData
 import com.godmoder360.fpomni.gui.ClickGuiModule
 import com.godmoder360.fpomni.crimson.CrimsonModule
+import com.godmoder360.fpomni.dungeons.BreakerModule
 import com.godmoder360.fpomni.dungeons.BlessingsModule
 import com.godmoder360.fpomni.dungeons.BuffBarsModule
 import com.godmoder360.fpomni.dungeons.DungeonState
@@ -111,6 +112,7 @@ class FakepixelOmni {
         ModuleManager.add(NucleusModule)
         ModuleManager.add(SeaCreatureModule)
         ModuleManager.add(CrimsonModule)
+        ModuleManager.add(BreakerModule)
 
         ConfigManager.load()
         MinecraftForge.EVENT_BUS.register(ForgeBridge)
@@ -127,7 +129,7 @@ class FakepixelOmni {
     companion object {
         const val MOD_ID = "fpomni"
         const val NAME = "FakepixelOmni"
-        const val VERSION = "1.0.0"
+        const val VERSION = "1.1.0"
         val log: Logger = LogManager.getLogger(NAME)
     }
 }
