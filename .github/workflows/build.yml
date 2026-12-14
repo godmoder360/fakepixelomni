@@ -1,0 +1,23 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 8
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle', 'gradle.properties') }}
+      - run: bash ./gradlew setupCiWorkspace --stacktrace
+      - run: bash ./gradlew build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FakepixelOmni
+          path: build/libs/*.jar
