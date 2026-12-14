@@ -8,15 +8,13 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 8
-      - uses: actions/cache@v4
+          java-version: |
+            8
+            17
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('build.gradle', 'gradle.properties') }}
-      - run: bash ./gradlew setupCiWorkspace --stacktrace
-      - run: bash ./gradlew build --stacktrace
+          gradle-version: '8.8'
+      - run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: FakepixelOmni
