@@ -1,4 +1,4 @@
-# FakepixelOmni (fpomni) 1.1.0
+# FakepixelOmni (fpomni) 1.3.0
 
 Client-side QoL mod for Fakepixel SkyBlock, Minecraft 1.8.9 Forge, MCP stable_22.
 
@@ -22,6 +22,18 @@ If it fails, copy the log of the red step and send it back.
 | Test alert | `/fpomni test` |
 | Check detection | `/fpomni debug` |
 | Set profile by hand | `/fpomni profile <name>` |
+
+## New since 1.1
+| Feature | How to use |
+|---|---|
+| Setup advisor | Automatic: checks pet and armor while you use a tool |
+| Magic Find reminder | Automatic near Yeti and similar; save a loadout called `mf` to see what is missing |
+| Progression guide | `/fpomni guide` |
+| Waypoint names | Look at a block, **N**, type, Enter |
+| Waypoint paths | **P** on waypoint 1, **P** on waypoint 2 (same one twice removes) |
+| Waypoint export (temporary) | `config/fpomni/waypoint_export/` |
+
+See `TEST_CHECKLIST.md`.
 
 ## Island chest search
 On your own island, open each chest once; contents and position are saved per profile. Then type
