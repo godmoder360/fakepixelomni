@@ -1,0 +1,121 @@
+# FakepixelOmni (fpomni) 1.1.0
+
+Client-side QoL mod for Fakepixel SkyBlock, Minecraft 1.8.9 Forge, MCP stable_22.
+
+## Build without using your laptop (GitHub Actions)
+1. Create a repository on github.com and put the contents of this folder at its root,
+   including the hidden `.github` folder. (GitHub Desktop keeps it; drag-and-drop in the
+   browser may skip it, in which case add `.github/workflows/build.yml` with "Add file".)
+2. Open the **Actions** tab. The `build` workflow runs on each push.
+3. Download the `FakepixelOmni` artifact and put the jar in your `mods` folder.
+
+If it fails, copy the log of the red step and send it back.
+
+## Build locally (needs JDK 8 and 17, with 17 as JAVA_HOME)
+    ./gradlew build          # jar in build/libs
+
+## In game
+| Action | How |
+|---|---|
+| Menu | Right Shift or `/fpomni` |
+| Move HUD | `/fpomni hud` |
+| Test alert | `/fpomni test` |
+| Check detection | `/fpomni debug` |
+| Set profile by hand | `/fpomni profile <name>` |
+
+## Island chest search
+On your own island, open each chest once; contents and position are saved per profile. Then type
+in Aetheria's inventory search bar: chests holding a match are outlined through walls with the
+number of matching items. Without Aetheria, use `/fpomni find <text>` and `/fpomni find clear`.
+`/fpomni chests` shows what is remembered and whether your island and Aetheria are detected.
+A broken chest is dropped automatically. If the island is not detected, turn on
+"Treat every area as my island" in the menu. A container counts when it opens right after you click a chest block.
+
+## Dungeon, combat and skill features
+| Feature | Notes |
+|---|---|
+| Party Finder rules | Colours listings green/yellow/red; rules in the menu, `/fpomni party` |
+| Join announcer | Class and level from chat, plus gear you have seen on them and any Cata level noted |
+| Party HUD | Health, absorption, dead state; mana is shown for you only |
+| Blessings, Mimic, Prince | Set Paul, Forbidden Blessing and Faker in the menu; floor III+ is detected |
+| Dungeonbreaker waypoints | Needs Aetheria with Secrets on. **B** marks the block you look at; `/fpomni dbw record` marks what you break |
+| Buff bars | Started by right-clicking the item; durations are adjustable |
+| Slayer ETA | Mobs left, cycle times, drops, RNG meter from chat or its menu |
+| Bestiary | Open Bestiary pages once; counts melee kills and deaths that match a Combat XP gain |
+| Forge timers, Powder to Max | On by default. Aetheria has both, so switch one side off if you see double |
+| Nucleus checklist | Crystals from chat and tab; parts from your inventory, by name or item id |
+| Sea creature counter | All creatures in range, with yours picked out from the catch message |
+| Crimson Isle | Quests from tab, Kuudra tier, Dojo belt and a world guide for each test |
+
+Check the server's rules before using through-wall outlines, Dojo guides or automatic party
+messages.
+
+## When something does nothing on Fakepixel
+The text formats here are Hypixel-style and have not been confirmed on Fakepixel.
+1. `/fpomni record`, then do the thing (open the menu, join a party, finish a slayer).
+2. `/fpomni record` again. The file is in `config/fpomni/dumps/`. Private messages are left
+   out, but read it before sharing: party and public chat are in it.
+3. Send that file, or fix it yourself: `/fpomni patterns` writes `config/fpomni/patterns.json`.
+   Edit a regex, keeping its capture groups, and restart. Invalid ones are ignored.
+
+## Limits that remain
+- The server does not send other players' mana, inventories or Catacombs level. The announcer
+  only knows what you have seen: gear held or worn nearby, a profile menu you opened, or
+  `/fpomni party cata <name> <level>`. "not seen" does not mean they lack the item.
+- Bestiary and sea creature ownership are inferred from position and timing, so a shared mob
+  farm can credit a kill that was not yours.
+- The Dojo guides have not been tried in the test itself.
+
+## Phase 2 features
+| Feature | How to use |
+|---|---|
+| Minion calculator | Open a minion; the panel appears beside it |
+| Crafting tree | Ctrl+R while hovering an item, or `/fpomni craft <name>` |
+| Accessory path | Open every Accessory Bag page, then `/fpomni acc` |
+| Loadout reminder | Wear a setup, `/fpomni loadout save f7`, `/fpomni loadout island f7 catacombs` |
+| Trade and chest value | Appears beside trade windows and dungeon reward chests |
+| Loot split | `/fpomni split [2-5] [say]`, `/fpomni loot` |
+| Radial wheel | Hold G, point, release. Edit `config/fpomni/wheel.json` |
+| Prices | Learned from Bazaar and Auction screens; `/fpomni price <ID> <coins>` |
+
+Open your sacks, ender chest pages and backpacks once so the crafting tree knows what you own.
+
+### Estimates to check
+- `assets/fpomni/data/minion_drops.json` and `npc_prices.json` are approximate and hand-written.
+  Override drops in `config/fpomni/minion_drops.json`.
+- The minion calculator handles the Compactor, Auto Smelter, Flint Shovel and fuel duration.
+  It counts the Solar Panel at half and assumes the fuel was just added.
+- A reward chest is added to session loot two seconds after you buy it, unless the server
+  refuses with a message it recognises. `/fpomni loot clear` resets.
+
+Data: `config/fpomni/config.json` and `config/fpomni/data/<ign>/<profile>/`.
+
+## Layout
+    build.gradle, gradle.properties, settings.gradle, gradlew
+    .github/workflows/build.yml
+    src/main/java/com/godmoder360/fpomni/mixins/     GuiPlayerTabOverlayAccessor, MixinGuiContainer
+    src/main/kotlin/com/godmoder360/fpomni/
+      FakepixelOmni.kt
+      core/     EventBus, Bus, ForgeBridge, Module, ModuleManager, Events, Scheduler,
+                SkyBlockState, Notifications, OmniCommand, Text
+      config/   Setting, ConfigManager, ProfileStore, JsonStore
+      hud/      HudManager, HudElement, HudLayout, Render, HudEditorScreen, SessionHudModule
+      gui/      ClickGuiModule, ClickGuiScreen
+      data/     ItemDatabase, GameData, PriceBook, Models, Numbers
+      inventory/  ContainerWatcher, ItemReader, Storage, CraftingTree, MinionMath,
+                  Accessories, Loadout and their modules
+      social/   SplitMath, SplitModule, RadialMath, RadialModule
+      dungeons/ slayers/ mining/ fishing/ crimson/
+      render/   WorldRender
+    src/main/resources/   mcmod.info, mixins.fpomni.json, assets/fpomni/ (icons, sounds)
+
+## Adding a feature
+Make an `object` extending `Module`, declare options with `setting(...)`, subscribe in
+`register()` with `on<Event> { }`, then `ModuleManager.add(it)` in `FakepixelOmni.init`.
+
+## Bundled data
+Items, recipes, Bestiary, HotM and sack data come from NotEnoughUpdates-REPO (MIT), downloaded
+at build time at the commit in `gradle.properties`; its licence is included in the jar.
+Sea creature names and catch messages are as listed in SkyHanni-REPO. Blessing values are from the
+Hypixel SkyBlock Wiki.
+It describes Hypixel, so values that differ on Fakepixel will need overrides.

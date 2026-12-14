@@ -1,4 +1,4 @@
-# FakepixelOmni (fpomni) 1.0.0
+# FakepixelOmni (fpomni) 1.1.0
 
 Client-side QoL mod for Fakepixel SkyBlock, Minecraft 1.8.9 Forge, MCP stable_22.
 
@@ -11,8 +11,7 @@ Client-side QoL mod for Fakepixel SkyBlock, Minecraft 1.8.9 Forge, MCP stable_22
 
 If it fails, copy the log of the red step and send it back.
 
-## Build locally (needs JDK 8)
-    ./gradlew setupCiWorkspace
+## Build locally (needs JDK 8 and 17, with 17 as JAVA_HOME)
     ./gradlew build          # jar in build/libs
 
 ## In game
@@ -39,6 +38,7 @@ A broken chest is dropped automatically. If the island is not detected, turn on
 | Join announcer | Class and level from chat, plus gear you have seen on them and any Cata level noted |
 | Party HUD | Health, absorption, dead state; mana is shown for you only |
 | Blessings, Mimic, Prince | Set Paul, Forbidden Blessing and Faker in the menu; floor III+ is detected |
+| Dungeonbreaker waypoints | Needs Aetheria with Secrets on. **B** marks the block you look at; `/fpomni dbw record` marks what you break |
 | Buff bars | Started by right-clicking the item; durations are adjustable |
 | Slayer ETA | Mobs left, cycle times, drops, RNG meter from chat or its menu |
 | Bestiary | Open Bestiary pages once; counts melee kills and deaths that match a Combat XP gain |
