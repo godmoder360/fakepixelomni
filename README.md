@@ -23,18 +23,6 @@ If it fails, copy the log of the red step and send it back.
 | Check detection | `/fpomni debug` |
 | Set profile by hand | `/fpomni profile <name>` |
 
-## New since 1.1
-| Feature | How to use |
-|---|---|
-| Setup advisor | Automatic: checks pet and armor while you use a tool |
-| Magic Find reminder | Automatic near Yeti and similar; save a loadout called `mf` to see what is missing |
-| Progression guide | `/fpomni guide` |
-| Waypoint names | Look at a block, **N**, type, Enter |
-| Waypoint paths | **P** on waypoint 1, **P** on waypoint 2 (same one twice removes) |
-| Waypoint export (temporary) | `config/fpomni/waypoint_export/` |
-
-See `TEST_CHECKLIST.md`.
-
 ## Island chest search
 On your own island, open each chest once; contents and position are saved per profile. Then type
 in Aetheria's inventory search bar: chests holding a match are outlined through walls with the
@@ -50,7 +38,7 @@ A broken chest is dropped automatically. If the island is not detected, turn on
 | Join announcer | Class and level from chat, plus gear you have seen on them and any Cata level noted |
 | Party HUD | Health, absorption, dead state; mana is shown for you only |
 | Blessings, Mimic, Prince | Set Paul, Forbidden Blessing and Faker in the menu; floor III+ is detected |
-| Dungeonbreaker waypoints | Needs Aetheria with Secrets on. **B** marks the block you look at; `/fpomni dbw record` marks what you break |
+| Dungeonbreaker waypoints | Needs Aetheria with Secrets on. See "Waypoints and paths" below |
 | Buff bars | Started by right-clicking the item; durations are adjustable |
 | Slayer ETA | Mobs left, cycle times, drops, RNG meter from chat or its menu |
 | Bestiary | Open Bestiary pages once; counts melee kills and deaths that match a Combat XP gain |
@@ -61,6 +49,38 @@ A broken chest is dropped automatically. If the island is not detected, turn on
 
 Check the server's rules before using through-wall outlines, Dojo guides or automatic party
 messages.
+
+## Waypoints and paths (needs Aetheria with Secrets on)
+| Action | How |
+|---|---|
+| Mark or unmark a block | Look at it, press **B** |
+| Name a block | Sneak + **B**, type the name, press Enter (or `/fpomni dbw name <name>`) |
+| Make a path | Look at the start block, press **N**; look at the end block, press **N** |
+| Name the last path | `/fpomni dbw path name <name>` |
+| Remove the last path | `/fpomni dbw path undo` |
+| Export | `/fpomni dbw export` (also written on every change) |
+
+The export is `config/fpomni/export/waypoints.json`. Rooms added to
+`assets/fpomni/data/waypoints.json` ship with the mod and never overwrite your own marks.
+
+## Advisors
+| Feature | How |
+|---|---|
+| Setup reminder | Automatic while mining, farming, foraging, fishing or fighting. Uses a loadout named after the activity (`/fpomni loadout save mining`); otherwise flags only gear known to belong elsewhere. `/fpomni setup write` to edit the list |
+| Magic find reminder | Appears when a listed boss (Yeti, Reindrake and others) spawns nearby. `/fpomni loadout save mf` stops it once you are wearing that setup |
+| Progression guide | `/fpomni guide`. Open Your Skills, your storage and Accessory Bag first |
+| Alerts | Full inventory; Cookie Buff or God Potion nearly over |
+
+The guide is general SkyBlock advice (`assets/fpomni/data/guide.json`), not Fakepixel-specific.
+
+## Extras
+| Feature | How |
+|---|---|
+| Chat coordinate waypoints | Appear when someone posts `x: 1, y: 2, z: 3`. `/fpomni coords` sends yours to party, `coords all` to public chat, `coords clear` removes waypoints |
+| Reminders | `/fpomni remind 30m check forge`, `remind list`, `remind clear` |
+| Low health warning | Below 30% by default; needs the health text above the hotbar |
+| Purse change and deaths | In the Session Info HUD |
+| FPS Saver | Off by default. Turn it on in the menu under General; hides far mobs, players and name tags |
 
 ## When something does nothing on Fakepixel
 The text formats here are Hypixel-style and have not been confirmed on Fakepixel.
@@ -117,6 +137,8 @@ Data: `config/fpomni/config.json` and `config/fpomni/data/<ign>/<profile>/`.
       inventory/  ContainerWatcher, ItemReader, Storage, CraftingTree, MinionMath,
                   Accessories, Loadout and their modules
       social/   SplitMath, SplitModule, RadialMath, RadialModule
+      extras/   Parsers, coordinate, reminder, health and performance modules
+      advisor/  SetupRules, ActivityDetector, Guide, Buffs and their modules
       dungeons/ slayers/ mining/ fishing/ crimson/
       render/   WorldRender
     src/main/resources/   mcmod.info, mixins.fpomni.json, assets/fpomni/ (icons, sounds)

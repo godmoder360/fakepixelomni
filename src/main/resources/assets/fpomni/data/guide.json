@@ -1,0 +1,245 @@
+{
+ "_comment": "General SkyBlock progression, early to late. Fakepixel may differ; edit freely. skill = which level orders the area; done = owning any of these finishes the step; until = step is finished at this skill level; min = skill level the step needs.",
+ "areas": [
+  {
+   "name": "Combat",
+   "skill": "combat",
+   "steps": [
+    {
+     "text": "Get Aspect of the End as your first main weapon",
+     "done": [
+      "ASPECT_OF_THE_END"
+     ],
+     "buy": "ASPECT_OF_THE_END"
+    },
+    {
+     "text": "Work toward a full Strong Dragon set",
+     "done": [
+      "STRONG_DRAGON_CHESTPLATE",
+      "SUPERIOR_DRAGON_CHESTPLATE",
+      "SHADOW_ASSASSIN_CHESTPLATE"
+     ],
+     "buy": "STRONG_DRAGON_CHESTPLATE",
+     "min": 16
+    },
+    {
+     "text": "Upgrade your weapon to Aspect of the Dragons",
+     "done": [
+      "ASPECT_OF_THE_DRAGON",
+      "LIVID_DAGGER",
+      "HYPERION"
+     ],
+     "buy": "ASPECT_OF_THE_DRAGON",
+     "min": 18
+    },
+    {
+     "text": "Superior Dragon armor is the next all-round set",
+     "done": [
+      "SUPERIOR_DRAGON_CHESTPLATE",
+      "SHADOW_ASSASSIN_CHESTPLATE"
+     ],
+     "buy": "SUPERIOR_DRAGON_CHESTPLATE",
+     "min": 20
+    }
+   ]
+  },
+  {
+   "name": "Mining",
+   "skill": "mining",
+   "steps": [
+    {
+     "text": "Mine coal and iron to get Mining up; upgrade your pickaxe as it unlocks",
+     "until": 12
+    },
+    {
+     "text": "Go to the Dwarven Mines and get a Mithril Drill",
+     "done": [
+      "MITHRIL_DRILL_1",
+      "MITHRIL_DRILL_2",
+      "TITANIUM_DRILL_1",
+      "TITANIUM_DRILL_4",
+      "DIVAN_DRILL"
+     ],
+     "buy": "MITHRIL_DRILL_1",
+     "min": 12
+    },
+    {
+     "text": "Move to a Titanium Drill for better speed and fortune",
+     "done": [
+      "TITANIUM_DRILL_1",
+      "TITANIUM_DRILL_4",
+      "DIVAN_DRILL"
+     ],
+     "buy": "TITANIUM_DRILL_1",
+     "min": 16
+    },
+    {
+     "text": "Get Sorrow armor from Dwarven or Crystal Hollows ghosts and drops",
+     "done": [
+      "SORROW_CHESTPLATE",
+      "DIVAN_CHESTPLATE"
+     ],
+     "buy": "SORROW_CHESTPLATE",
+     "min": 20
+    },
+    {
+     "text": "Long-term goal: Divan armor and Divan's Drill",
+     "done": [
+      "DIVAN_DRILL"
+     ],
+     "buy": "DIVAN_DRILL",
+     "min": 36
+    }
+   ]
+  },
+  {
+   "name": "Farming",
+   "skill": "farming",
+   "steps": [
+    {
+     "text": "Farm wheat, carrot and potato to unlock the Garden or farming islands",
+     "until": 10
+    },
+    {
+     "text": "Get Melon armor",
+     "done": [
+      "MELON_CHESTPLATE",
+      "CROPIE_CHESTPLATE",
+      "SQUASH_CHESTPLATE",
+      "FERMENTO_CHESTPLATE"
+     ],
+     "buy": "MELON_CHESTPLATE",
+     "min": 10
+    },
+    {
+     "text": "Upgrade to Cropie armor",
+     "done": [
+      "CROPIE_CHESTPLATE",
+      "SQUASH_CHESTPLATE",
+      "FERMENTO_CHESTPLATE"
+     ],
+     "buy": "CROPIE_CHESTPLATE",
+     "min": 20
+    },
+    {
+     "text": "Upgrade to Squash armor",
+     "done": [
+      "SQUASH_CHESTPLATE",
+      "FERMENTO_CHESTPLATE"
+     ],
+     "buy": "SQUASH_CHESTPLATE",
+     "min": 30
+    },
+    {
+     "text": "Upgrade to Fermento armor",
+     "done": [
+      "FERMENTO_CHESTPLATE"
+     ],
+     "buy": "FERMENTO_CHESTPLATE",
+     "min": 40
+    }
+   ]
+  },
+  {
+   "name": "Foraging",
+   "skill": "foraging",
+   "steps": [
+    {
+     "text": "Get a Jungle Axe",
+     "done": [
+      "JUNGLE_AXE",
+      "TREECAPITATOR_AXE"
+     ],
+     "buy": "JUNGLE_AXE"
+    },
+    {
+     "text": "Get a Treecapitator",
+     "done": [
+      "TREECAPITATOR_AXE"
+     ],
+     "buy": "TREECAPITATOR_AXE",
+     "min": 12
+    }
+   ]
+  },
+  {
+   "name": "Fishing",
+   "skill": "fishing",
+   "steps": [
+    {
+     "text": "Get a Prismarine Rod or better and start fishing",
+     "done": [
+      "PRISMARINE_ROD",
+      "CHALLENGE_ROD",
+      "CHAMP_ROD",
+      "LEGEND_ROD"
+     ],
+     "buy": "PRISMARINE_ROD"
+    },
+    {
+     "text": "Get Angler armor for sea creature chance",
+     "done": [
+      "ANGLER_CHESTPLATE",
+      "SPONGE_CHESTPLATE",
+      "SHARK_SCALE_CHESTPLATE"
+     ],
+     "buy": "ANGLER_CHESTPLATE"
+    },
+    {
+     "text": "Upgrade to a Challenging or Champion Rod",
+     "done": [
+      "CHALLENGE_ROD",
+      "CHAMP_ROD",
+      "LEGEND_ROD"
+     ],
+     "buy": "CHALLENGE_ROD",
+     "min": 15
+    },
+    {
+     "text": "Upgrade to a Legend Rod",
+     "done": [
+      "LEGEND_ROD"
+     ],
+     "buy": "LEGEND_ROD",
+     "min": 21
+    }
+   ]
+  },
+  {
+   "name": "Dungeons",
+   "skill": "catacombs",
+   "steps": [
+    {
+     "text": "Start Floor 1-3 as your preferred class with your best combat gear",
+     "until": 9
+    },
+    {
+     "text": "Get Shadow Assassin or a Wither-tier set from later floors",
+     "done": [
+      "SHADOW_ASSASSIN_CHESTPLATE",
+      "POWER_WITHER_CHESTPLATE",
+      "WISE_WITHER_CHESTPLATE"
+     ],
+     "buy": "SHADOW_ASSASSIN_CHESTPLATE",
+     "min": 14
+    },
+    {
+     "text": "Add a Juju Shortbow for ranged damage",
+     "done": [
+      "JUJU_SHORTBOW"
+     ],
+     "buy": "JUJU_SHORTBOW",
+     "min": 20
+    },
+    {
+     "text": "Long-term goal: Hyperion",
+     "done": [
+      "HYPERION"
+     ],
+     "buy": "HYPERION",
+     "min": 30
+    }
+   ]
+  }
+ ]
+}

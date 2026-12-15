@@ -1,6 +1,7 @@
 package com.godmoder360.fpomni.core
 
 import com.godmoder360.fpomni.config.ProfileStore
+import com.godmoder360.fpomni.data.Numbers
 import com.godmoder360.fpomni.mixins.GuiPlayerTabOverlayAccessor
 import net.minecraft.client.Minecraft
 import net.minecraft.scoreboard.ScorePlayerTeam
@@ -29,6 +30,12 @@ object SkyBlockState {
         Regex("^You are playing on profile: (\\w+)"),
         Regex("^Profile: (\\w+)")
     )
+
+    private val PURSE = Regex("^(?:Purse|Piggy): ([0-9,.]+[kKmMbB]?)")
+
+    /** Coins shown on the sidebar, or null if it has no purse line. */
+    fun purse(): Double? = sidebar.firstNotNullOfOrNull { PURSE.find(it.trim()) }
+        ?.let { Numbers.parse(it.groupValues[1])?.toDouble() }
 
     fun register() {
         Bus.on<SecondEvent>("skyblock-state") { refresh() }

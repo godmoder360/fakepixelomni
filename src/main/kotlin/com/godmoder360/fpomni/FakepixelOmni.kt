@@ -1,8 +1,14 @@
 package com.godmoder360.fpomni
 
-import com.godmoder360.fpomni.advisor.AdvisorModule
+import com.godmoder360.fpomni.advisor.AlertsModule
 import com.godmoder360.fpomni.advisor.GuideModule
+import com.godmoder360.fpomni.advisor.MagicFindModule
+import com.godmoder360.fpomni.advisor.SetupModule
 import com.godmoder360.fpomni.config.ConfigManager
+import com.godmoder360.fpomni.extras.CoordsModule
+import com.godmoder360.fpomni.extras.HealthModule
+import com.godmoder360.fpomni.extras.PerformanceModule
+import com.godmoder360.fpomni.extras.ReminderModule
 import com.godmoder360.fpomni.config.JsonStore
 import com.godmoder360.fpomni.core.Commands
 import com.godmoder360.fpomni.core.Patterns
@@ -115,8 +121,15 @@ class FakepixelOmni {
         ModuleManager.add(SeaCreatureModule)
         ModuleManager.add(CrimsonModule)
         ModuleManager.add(BreakerModule)
-        ModuleManager.add(AdvisorModule)
+        // Advisors read loadouts and storage, so they come after both.
+        ModuleManager.add(SetupModule)
+        ModuleManager.add(MagicFindModule)
         ModuleManager.add(GuideModule)
+        ModuleManager.add(AlertsModule)
+        ModuleManager.add(CoordsModule)
+        ModuleManager.add(ReminderModule)
+        ModuleManager.add(HealthModule)
+        ModuleManager.add(PerformanceModule)
 
         ConfigManager.load()
         MinecraftForge.EVENT_BUS.register(ForgeBridge)

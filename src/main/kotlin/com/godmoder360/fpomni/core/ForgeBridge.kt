@@ -4,6 +4,7 @@ import net.minecraftforge.client.event.ClientChatReceivedEvent
 import net.minecraftforge.client.event.GuiOpenEvent
 import net.minecraftforge.client.event.GuiScreenEvent
 import net.minecraftforge.client.event.RenderGameOverlayEvent
+import net.minecraftforge.client.event.RenderLivingEvent
 import net.minecraftforge.client.event.RenderWorldLastEvent
 import net.minecraftforge.event.entity.player.AttackEntityEvent
 import net.minecraftforge.event.entity.player.PlayerInteractEvent
@@ -49,6 +50,9 @@ object ForgeBridge {
 
     @SubscribeEvent
     fun worldLoad(e: WorldEvent.Load) = Bus.post(e)
+
+    @SubscribeEvent
+    fun renderLiving(e: RenderLivingEvent.Pre<*>) = Bus.post(e)
 
     @SubscribeEvent
     fun renderWorld(e: RenderWorldLastEvent) = Bus.post(e)

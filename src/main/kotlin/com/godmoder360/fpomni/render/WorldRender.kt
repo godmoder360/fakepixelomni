@@ -51,16 +51,20 @@ object WorldRender {
         GlStateManager.disableTexture2D()
         GlStateManager.disableDepth()
         GlStateManager.disableLighting()
+        GlStateManager.enableBlend()
+        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0)
         GL11.glLineWidth(3f)
-        GlStateManager.color((argb shr 16 and 255) / 255f, (argb shr 8 and 255) / 255f, (argb and 255) / 255f, 1f)
-        val tessellator = net.minecraft.client.renderer.Tessellator.getInstance()
-        val buffer = tessellator.worldRenderer
-        buffer.begin(GL11.GL_LINES, net.minecraft.client.renderer.vertex.DefaultVertexFormats.POSITION)
-        buffer.pos(x1, y1, z1).endVertex()
-        buffer.pos(x2, y2, z2).endVertex()
-        tessellator.draw()
+        GlStateManager.color(
+            (argb shr 16 and 255) / 255f, (argb shr 8 and 255) / 255f,
+            (argb and 255) / 255f, (argb ushr 24) / 255f
+        )
+        GL11.glBegin(GL11.GL_LINES)
+        GL11.glVertex3d(x1, y1, z1)
+        GL11.glVertex3d(x2, y2, z2)
+        GL11.glEnd()
         GlStateManager.color(1f, 1f, 1f, 1f)
         GL11.glLineWidth(1f)
+        GlStateManager.disableBlend()
         GlStateManager.enableDepth()
         GlStateManager.enableTexture2D()
         GlStateManager.popMatrix()

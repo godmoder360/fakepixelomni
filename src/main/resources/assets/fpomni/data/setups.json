@@ -1,0 +1,25 @@
+{
+ "_comment": "Which activities each pet, armor or tool suits. Names are matched inside the item name. Anything not listed is never warned about. Copy to config/fpomni/setups.json (/fpomni setup write) to edit.",
+ "pets": {
+  "mining": ["Silverfish", "Mithril Golem", "Rock", "Scatha", "Bal", "Mole", "Glacite Golem", "Snail"],
+  "farming": ["Elephant", "Rabbit", "Mooshroom Cow", "Bee", "Pig", "Slug"],
+  "foraging": ["Monkey", "Ocelot"],
+  "fishing": ["Flying Fish", "Squid", "Dolphin", "Ammonite"],
+  "fishing,combat,slayer,dungeons": ["Baby Yeti", "Megalodon", "Blue Whale"],
+  "combat,slayer,dungeons": ["Tiger", "Lion", "Wolf", "Ghoul", "Zombie", "Skeleton", "Spider", "Tarantula", "Enderman", "Ender Dragon", "Golden Dragon", "Endermite", "Phoenix", "Blaze", "Magma Cube", "Giraffe"]
+ },
+ "armor": {
+  "mining": ["Glacite", "Miner", "Goblin", "Glossy Mineral", "of Yog", "of Sorrow", "of Divan", "Sorrow ", "Divan "],
+  "farming": ["Melon ", "Cropie", "Squash", "Fermento", "Farm Armor", "Farm Suit", "Farmer", "Rancher", "Pumpkin "],
+  "fishing": ["Angler", "Diver", "Shark Scale", "Sponge", "Salmon"],
+  "fishing,combat,slayer,dungeons": ["Magma Lord", "Thunder "],
+  "combat,slayer,dungeons": ["Shadow Assassin", "Necron", "Storm's", "Goldor", "Maxor", "Superior Dragon", "Strong Dragon", "Unstable Dragon", "Final Destination", "Revenant", "Tarantula "]
+ },
+ "tools": {
+  "mining": ["Pickaxe", "Drill", "Gauntlet", "Stonk"],
+  "farming": [" Hoe", "Dicer", "Cocoa Chopper", "Fungi Cutter"],
+  "foraging": ["Treecapitator", "Jungle Axe"],
+  "fishing": [" Rod"]
+ },
+ "magicfind": ["Yeti", "Reindrake", "Great White Shark", "Thunder", "Lord Jawbus", "Grim Reaper", "Phantom Fisher", "Nutcracker", "Water Hydra", "Alligator", "Titanoboa", "Plhlegblast"]
+}
