@@ -43,7 +43,7 @@ object LowEndModule : Module("lowend", "Low-End Mode", Category.GENERAL, "Lower 
         // Never raise a value that is already lower than the preset.
         s.renderDistanceChunks = Math.min(s.renderDistanceChunks, distance.value.toInt())
         s.particleSetting = 2
-        s.clouds = false
+        s.clouds = 0
         s.fancyGraphics = false
         s.ambientOcclusion = 0
         s.entityShadows = false
@@ -59,7 +59,7 @@ object LowEndModule : Module("lowend", "Low-End Mode", Category.GENERAL, "Lower 
         val s = mc.gameSettings
         old.get("distance")?.let { s.renderDistanceChunks = it.asInt }
         old.get("particles")?.let { s.particleSetting = it.asInt }
-        old.get("clouds")?.let { s.clouds = it.asBoolean }
+        old.get("clouds")?.let { s.clouds = it.asInt }
         old.get("fancy")?.let { s.fancyGraphics = it.asBoolean }
         old.get("light")?.let { s.ambientOcclusion = it.asInt }
         old.get("shadows")?.let { s.entityShadows = it.asBoolean }
@@ -90,7 +90,7 @@ object LowEndModule : Module("lowend", "Low-End Mode", Category.GENERAL, "Lower 
                 "off" -> restore(reply)
                 else -> {
                     val s = Minecraft.getMinecraft().gameSettings
-                    reply("Render distance ${s.renderDistanceChunks}, particles ${listOf("all", "decreased", "minimal").getOrElse(s.particleSetting) { "?" }}, clouds ${if (s.clouds) "on" else "off"}")
+                    reply("Render distance ${s.renderDistanceChunks}, particles ${listOf("all", "decreased", "minimal").getOrElse(s.particleSetting) { "?" }}, clouds ${if (s.clouds > 0) "on" else "off"}")
                     reply("Graphics ${if (s.fancyGraphics) "fancy" else "fast"}, smooth lighting ${if (s.ambientOcclusion > 0) "on" else "off"}, shadows ${if (s.entityShadows) "on" else "off"}")
                     reply("Use /fpomni lowend on or off. Also try the FPS Saver module")
                 }
