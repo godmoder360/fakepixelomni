@@ -19,8 +19,11 @@ abstract class HudElement(val id: String, val title: String, val defaultX: Float
     abstract fun height(editing: Boolean): Int
     abstract fun draw(editing: Boolean)
 
-    fun scaledWidth(editing: Boolean) = Math.round(width(editing) * scale)
-    fun scaledHeight(editing: Boolean) = Math.round(height(editing) * scale)
+    /** Own size times the overall size from HUD Style. */
+    val effectiveScale: Float get() = scale * HudManager.globalScale()
+
+    fun scaledWidth(editing: Boolean) = Math.round(width(editing) * effectiveScale)
+    fun scaledHeight(editing: Boolean) = Math.round(height(editing) * effectiveScale)
 
     fun resetPosition() {
         x = defaultX

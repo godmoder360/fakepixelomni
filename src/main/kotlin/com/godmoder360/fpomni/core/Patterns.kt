@@ -27,6 +27,7 @@ object Patterns {
         "slayer.drop" to "^(?:VERY |CRAZY |PRAY TO RNGESUS |INSANE )?(?:RARE )?DROP! +\\(?(.+?)\\)?(?: \\(\\+.*)?$",
         "slayer.rng" to "RNG(?:esus)? Meter:? *([\\d.]+)%",
         "combat.xp" to "\\+([\\d,.]+) Combat \\(([^)]+)\\)",
+        "skill.xp" to "\\+([\\d,.]+) (Combat|Mining|Farming|Foraging|Fishing|Enchanting|Alchemy|Taming|Carpentry|Runecrafting|Social) \\((?:([\\d,.]+)/[\\d,.]+|[^)]*)\\)",
         "bestiary.levelup" to "BESTIARY\\s+(.+?)\\s+(?:[IVXLC]+|\\d+)➜([IVXLC]+|\\d+)",
         "nucleus.placed" to "^✦ You placed the (Jade|Amber|Amethyst|Sapphire|Topaz) Crystal!",
         "nucleus.npc" to "(?i)^\\[NPC].*you found .* the (Jade|Amber|Amethyst|Sapphire|Topaz) Crystal",

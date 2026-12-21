@@ -23,6 +23,9 @@ class ItemDatabase(private val open: (String) -> InputStream?) {
     var ignoredAccessories: Set<String> = emptySet()
         private set
 
+    /** Where items come from besides crafting. */
+    val sources = SourceIndex()
+
     operator fun get(id: String): ItemDef? = items[id]
     fun all(): Collection<ItemDef> = items.values
     fun idByName(name: String): String? = names[name.lowercase()]
@@ -34,11 +37,14 @@ class ItemDatabase(private val open: (String) -> InputStream?) {
         for (id in index) {
             val json = json("neu/items/$id.json") ?: continue
             loaded[id] = read(id, json)
+            sources.feed(id, json)
         }
         val byName = HashMap<String, String>()
         // Plain ids first, so pet and book variants ("X;4") never shadow a real item.
         for (def in loaded.values.sortedWith(compareBy<ItemDef>({ ';' in it.id }, { it.id.length }, { it.id }))) {
             byName.putIfAbsent(def.name.lowercase(), def.id)
+            // Pets are named "[Lvl {LVL}] Grandma Wolf"; searching just "Grandma Wolf" should find them.
+            if (def.name.startsWith(PET_PREFIX)) byName.putIfAbsent(def.name.removePrefix(PET_PREFIX).lowercase(), def.id)
         }
         json("neu/constants/misc.json")?.let { misc ->
             misc.get("talisman_upgrades")?.takeIf { it.isJsonObject }?.let { o ->
@@ -95,6 +101,7 @@ class ItemDatabase(private val open: (String) -> InputStream?) {
     private fun strip(s: String) = FORMAT.replace(s, "")
 
     private companion object {
+        const val PET_PREFIX = "[Lvl {LVL}] "
         val FORMAT = Regex("§.")
         val GRID = listOf("A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3")
     }

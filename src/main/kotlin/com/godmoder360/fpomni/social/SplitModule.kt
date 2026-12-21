@@ -5,6 +5,7 @@ import com.godmoder360.fpomni.config.Slider
 import com.godmoder360.fpomni.core.Category
 import com.godmoder360.fpomni.core.Commands
 import com.godmoder360.fpomni.core.Module
+import com.godmoder360.fpomni.core.Resets
 import com.godmoder360.fpomni.core.SecondEvent
 import com.godmoder360.fpomni.core.ChatLineEvent
 import com.godmoder360.fpomni.data.Container
@@ -26,6 +27,7 @@ object SplitModule : Module("loot_split", "Trade & Loot Split", Category.SOCIAL,
     private var pendingAt = 0L
 
     override fun register() {
+        Resets.register("loot") { set(0.0) }
         on<GuiScreenEvent.DrawScreenEvent.Post> {
             val c = ContainerWatcher.current ?: return@on
             if (SplitMath.isTrade(c)) trade(c) else if (SplitMath.isRewardChest(c)) chest(c)

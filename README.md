@@ -1,4 +1,4 @@
-# FakepixelOmni (fpomni) 1.3.0
+# FakepixelOmni (fpomni) 1.6.0
 
 Client-side QoL mod for Fakepixel SkyBlock, Minecraft 1.8.9 Forge, MCP stable_22.
 
@@ -82,6 +82,29 @@ The guide is general SkyBlock advice (`assets/fpomni/data/guide.json`), not Fake
 | Purse change and deaths | In the Session Info HUD |
 | FPS Saver | Off by default. Turn it on in the menu under General; hides far mobs, players and name tags |
 
+## Trackers, HUD and shortcuts (1.4)
+| Feature | How |
+|---|---|
+| Skill XP per hour | HUD from the action bar (`+12 Mining (1,000/5,000)`); pauses after 60 s idle (setting). Format is `skill.xp` in `patterns.json` |
+| Ping, FPS, arrows | One HUD; arrows count while you hold a bow, warns below a number you set |
+| Command buttons, aliases, keys | Edit `config/fpomni/shortcuts.json` (created with examples), restart. Buttons show in your inventory |
+| Copy tools | `/fpomni copy sidebar`, `tab`, `held`, `nametags` put the text on your clipboard, for fixing patterns |
+| Wiki, mark player | `/fpomni wiki <text>` gives a clickable link; `/fpomni mark <name>` outlines a player, again to unmark |
+| Trade request and rich purse alerts | In Inventory & Buff Alerts settings |
+
+Resetting and sizing:
+- `/fpomni reset session|skillxp|slayer|loot|seacreatures|arrows|all` clears a tracker.
+- `/fpomni hud list`, `/fpomni hud reset [id]`, `/fpomni hud scale <id> <0.5-3>`; or `/fpomni hud` to drag, scroll to resize, right-click to reset.
+- HUD Style in the menu sets one overall size and a background box for every HUD element.
+
+## How to get an item
+Type an item in Aetheria's inventory search bar (3+ letters) and a box on the right shows where to get it:
+NPC shop and trade prices, mob drops, Kat upgrades, forge and whether it is craftable, with the NPC's island and
+coordinates. `/fpomni howto <item>` prints the same plus a wiki link. Where the data has no answer (many pets),
+add your own: `/fpomni howto add grandma wolf = Talk to Shaggy in Spider's Den` (saved in `config/fpomni/howto.json`,
+`/fpomni howto remove <item>` deletes it). Shipped notes are in `assets/fpomni/data/howto.json`.
+The data is Hypixel's, from NotEnoughUpdates-REPO, so Fakepixel may differ.
+
 ## When something does nothing on Fakepixel
 The text formats here are Hypixel-style and have not been confirmed on Fakepixel.
 1. `/fpomni record`, then do the thing (open the menu, join a party, finish a slayer).
@@ -153,3 +176,14 @@ at build time at the commit in `gradle.properties`; its licence is included in t
 Sea creature names and catch messages are as listed in SkyHanni-REPO. Blessing values are from the
 Hypixel SkyBlock Wiki.
 It describes Hypixel, so values that differ on Fakepixel will need overrides.
+
+## 1.6.0 additions
+
+**Before you upload:** the GitHub repo contained six files that are not part of this mod and break the build (they redeclare `Activity`). Delete them on GitHub:
+`advisor/AdvisorModule.kt`, `advisor/Progression.kt`, `advisor/Rules.kt`, `dungeons/BreakerRouter.kt`, `dungeons/NameScreen.kt`, `dungeons/WaypointExport.kt` (all under `src/main/kotlin/com/godmoder360/fpomni/`).
+
+- **Low-End Mode** (`/fpomni lowend on|off|status`): lowers render distance, particles, clouds, fancy graphics, ambient occlusion and entity shadows; your old values are saved and restored by `off`. Optional FPS throttle while the window is unfocused.
+- **Adaptive FPS Saver**: the existing FPS Saver shortens its distances while FPS is below your target.
+- **Position & Clock HUD**: coordinates, facing, clock (24h/12h). Moveable and scalable like the other HUDs.
+- **Death Marker** (`/fpomni death [clear]`): marks where you died for a few minutes.
+- **Zoom**: hold C (rebindable in module settings).

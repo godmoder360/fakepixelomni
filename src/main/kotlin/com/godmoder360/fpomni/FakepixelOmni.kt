@@ -6,6 +6,15 @@ import com.godmoder360.fpomni.advisor.MagicFindModule
 import com.godmoder360.fpomni.advisor.SetupModule
 import com.godmoder360.fpomni.config.ConfigManager
 import com.godmoder360.fpomni.extras.CoordsModule
+import com.godmoder360.fpomni.extras.DeathMarkerModule
+import com.godmoder360.fpomni.extras.InfoHudModule
+import com.godmoder360.fpomni.extras.LowEndModule
+import com.godmoder360.fpomni.extras.ZoomModule
+import com.godmoder360.fpomni.extras.ShortcutsModule
+import com.godmoder360.fpomni.extras.SkillXpModule
+import com.godmoder360.fpomni.extras.StatusModule
+import com.godmoder360.fpomni.extras.ToolsModule
+import com.godmoder360.fpomni.hud.HudStyleModule
 import com.godmoder360.fpomni.extras.HealthModule
 import com.godmoder360.fpomni.extras.PerformanceModule
 import com.godmoder360.fpomni.extras.ReminderModule
@@ -38,6 +47,7 @@ import com.godmoder360.fpomni.mining.NucleusModule
 import com.godmoder360.fpomni.slayers.BestiaryModule
 import com.godmoder360.fpomni.slayers.SlayerModule
 import com.godmoder360.fpomni.inventory.AccessoryModule
+import com.godmoder360.fpomni.inventory.HowtoModule
 import com.godmoder360.fpomni.inventory.ContainerWatcher
 import com.godmoder360.fpomni.inventory.CraftingModule
 import com.godmoder360.fpomni.inventory.LoadoutModule
@@ -130,6 +140,16 @@ class FakepixelOmni {
         ModuleManager.add(ReminderModule)
         ModuleManager.add(HealthModule)
         ModuleManager.add(PerformanceModule)
+        ModuleManager.add(SkillXpModule)
+        ModuleManager.add(StatusModule)
+        ModuleManager.add(ShortcutsModule)
+        ModuleManager.add(ToolsModule)
+        ModuleManager.add(HowtoModule)
+        ModuleManager.add(LowEndModule)
+        ModuleManager.add(InfoHudModule)
+        ModuleManager.add(DeathMarkerModule)
+        ModuleManager.add(ZoomModule)
+        ModuleManager.add(HudStyleModule)
 
         ConfigManager.load()
         MinecraftForge.EVENT_BUS.register(ForgeBridge)
@@ -146,7 +166,7 @@ class FakepixelOmni {
     companion object {
         const val MOD_ID = "fpomni"
         const val NAME = "FakepixelOmni"
-        const val VERSION = "1.3.0"
+        const val VERSION = "1.6.0"
         val log: Logger = LogManager.getLogger(NAME)
     }
 }

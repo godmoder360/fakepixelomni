@@ -14,6 +14,8 @@ object HudManager {
     val elements: List<HudElement> get() = list
     /** Kept so layouts of elements that are not registered this session survive a save. */
     private var saved = JsonObject()
+    var globalScale: () -> Float = { 1f }
+    var backgroundAlpha: () -> Int = { 0 }
 
     fun add(element: HudElement) {
         require(list.none { it.id == element.id }) { "Duplicate HUD id ${element.id}" }
@@ -38,7 +40,9 @@ object HudManager {
             HudLayout.toPixel(e.y, e.scaledHeight(editing), screenH).toFloat(),
             0f
         )
-        GlStateManager.scale(e.scale, e.scale, 1f)
+        GlStateManager.scale(e.effectiveScale, e.effectiveScale, 1f)
+        val alpha = backgroundAlpha()
+        if (!editing && alpha > 0) Render.rect(-2, -2, e.width(false) + 4, e.height(false) + 4, alpha shl 24)
         e.draw(editing)
         GlStateManager.color(1f, 1f, 1f, 1f)
         GlStateManager.popMatrix()

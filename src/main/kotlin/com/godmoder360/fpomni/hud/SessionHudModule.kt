@@ -8,6 +8,7 @@ import com.godmoder360.fpomni.core.ChatLineEvent
 import com.godmoder360.fpomni.data.Numbers
 import com.godmoder360.fpomni.extras.Parsers
 import com.godmoder360.fpomni.core.Module
+import com.godmoder360.fpomni.core.Resets
 import com.godmoder360.fpomni.core.SecondEvent
 import com.godmoder360.fpomni.core.SkyBlockState
 import com.godmoder360.fpomni.core.Text
@@ -28,6 +29,11 @@ object SessionHudModule : Module("session_hud", "Session Info", Category.GENERAL
     private var purseProfile = ""
 
     override fun register() {
+        Resets.register("session") {
+            sessionSeconds = 0
+            deaths = 0
+            startPurse = null
+        }
         on<SecondEvent> {
             if (!SkyBlockState.inSkyBlock) return@on
             sessionSeconds++

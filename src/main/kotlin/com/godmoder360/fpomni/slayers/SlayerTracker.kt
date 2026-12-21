@@ -30,6 +30,17 @@ class SlayerTracker {
             return Math.ceil((q.needed - q.xp) / xpPerKill).toLong().coerceAtLeast(0)
         }
 
+    fun reset() {
+        quest = null
+        gains.clear()
+        cycles.clear()
+        startedAt = 0L
+        spawnedAt = 0L
+        lastSpawnTime = 0L
+        lastKillTime = 0L
+        bossKills = 0
+    }
+
     fun update(sidebar: List<String>, now: Long) {
         val parsed = parse(sidebar)
         val old = quest

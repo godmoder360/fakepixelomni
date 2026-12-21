@@ -6,6 +6,7 @@ import com.godmoder360.fpomni.core.Category
 import com.godmoder360.fpomni.core.ChatLineEvent
 import com.godmoder360.fpomni.core.Module
 import com.godmoder360.fpomni.core.Notifications
+import com.godmoder360.fpomni.core.Resets
 import com.godmoder360.fpomni.core.SecondEvent
 import com.godmoder360.fpomni.core.SkyBlockState
 import com.godmoder360.fpomni.core.Text
@@ -36,6 +37,7 @@ object SeaCreatureModule : Module("seacreatures", "Sea Creature Counter", Catego
 
         messages = json?.getAsJsonObject("messages")?.entrySet()?.associate { it.key to it.value.asString } ?: emptyMap()
 
+        Resets.register("seacreatures") { counter.clear() }
         on<WorldEvent.Load> { counter.clear() }
         on<TickEvent.ClientTickEvent> {
             val hook = Minecraft.getMinecraft().thePlayer?.fishEntity ?: return@on

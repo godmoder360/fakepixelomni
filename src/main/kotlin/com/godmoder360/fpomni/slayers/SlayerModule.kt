@@ -6,6 +6,7 @@ import com.godmoder360.fpomni.core.ChatLineEvent
 import com.godmoder360.fpomni.core.Commands
 import com.godmoder360.fpomni.core.Module
 import com.godmoder360.fpomni.core.Patterns
+import com.godmoder360.fpomni.core.Resets
 import com.godmoder360.fpomni.core.SkyBlockState
 import com.godmoder360.fpomni.core.Text
 import com.godmoder360.fpomni.data.Container
@@ -31,6 +32,10 @@ object SlayerModule : Module("slayer", "Slayer ETA", Category.SLAYERS, "Mobs lef
     private fun meters() = ProfileStore.section("rngmeter")
 
     override fun register() {
+        Resets.register("slayer") {
+            tracker.reset()
+            drops.clear()
+        }
         on<TickEvent.ClientTickEvent> {
             if (++ticks < 4 || !SkyBlockState.inSkyBlock) return@on
             ticks = 0
